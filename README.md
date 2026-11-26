@@ -1,6 +1,6 @@
 # SecondLook — catch recycling contamination before it reaches the bin
 
-**Theme track: Rethinking Waste** · Live app: `https://<github-user>.github.io/secondlook/` · Demo video: see the Devpost page
+**Theme track: Rethinking Waste** · Live app: `https://sangyeol-park9735.github.io/secondlook/` · Demo video: see the Devpost page
 
 One wrong item — a greasy pizza box, a plastic bag, a lithium battery — can contaminate a load of recycling, jam sorting machines, or start a fire at a sorting facility. Most people don't throw these in on purpose; they *guess*. SecondLook replaces the guess with a five-second check, and gives building managers a way to **measure** whether their bin is getting cleaner.
 

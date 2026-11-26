@@ -1,0 +1,37 @@
+{
+  "id": "us_single_stream",
+  "name": "Generic U.S. single-stream curbside",
+  "note": "A conservative default based on items most U.S. single-stream programs accept or reject. Programs differ — edit this file to match your hauler's list.",
+  "bins": {
+    "recycle": {"label": "Recycling bin", "color": "#1f6feb"},
+    "landfill": {"label": "Trash (landfill)", "color": "#57606a"},
+    "compost": {"label": "Compost / organics (if available, else trash)", "color": "#2da44e"},
+    "dropoff": {"label": "Special drop-off (never curbside)", "color": "#cf222e"}
+  },
+  "materials": {
+    "glass": {"bin": "recycle", "prep": ["Bottles and jars only", "Empty it; a quick rinse is enough", "Drinking glasses, ceramics and broken glass go in the trash, wrapped"]},
+    "paper": {"bin": "recycle", "prep": ["Must be clean and dry", "Tissues, napkins and receipts are not recyclable paper"]},
+    "cardboard": {"bin": "recycle", "prep": ["Flatten boxes", "Remove foam and plastic inserts", "Greasy or food-soaked parts go in compost or trash"]},
+    "plastic": {"bin": "recycle", "ask": "rigid", "prep": ["Bottles, jugs and tubs only", "Empty and rinse; put caps back on", "Bags, wraps and film never go in the curbside bin"]},
+    "metal": {"bin": "recycle", "prep": ["Aluminum and steel cans", "Empty and rinse", "No batteries, wires or propane tanks"]},
+    "trash": {"bin": "landfill", "prep": ["When in doubt, leave it out — one wrong item can contaminate a whole load"]}
+  },
+  "questions": {
+    "rigid": {"q": "Is it a rigid bottle, jug or tub (not a bag, wrap or film)?", "yes": "recycle", "no": "landfill", "no_why": "Soft plastics wrap around sorting-machine shafts. Take clean bags and film to a store drop-off."}
+  },
+  "traps": {
+    "greasy_pizza_box": {"bin": "compost", "why": "Grease soaks into the fibers and ruins paper bales.", "fix": "Tear off the clean lid and recycle that part."},
+    "plastic_bag": {"bin": "dropoff", "why": "Bags and film tangle in sorting machines and shut lines down.", "fix": "Return clean, dry bags to a store film drop-off."},
+    "coffee_cup": {"bin": "landfill", "why": "Paper cups have a thin plastic lining most mills cannot separate.", "fix": "Bring a reusable cup next time; recycle the lid only if your program lists it."},
+    "foam": {"bin": "landfill", "why": "Most curbside programs do not accept polystyrene foam.", "fix": "Check for a foam drop-off near you."},
+    "chip_bag": {"bin": "landfill", "why": "Metallized multi-layer film cannot be recycled curbside.", "fix": "Trash it."},
+    "battery": {"bin": "dropoff", "why": "Batteries crushed in trucks and sorting facilities can start fires.", "fix": "Take it to a battery drop-off; tape the terminals of lithium batteries."},
+    "food_waste": {"bin": "compost", "why": "Food contaminates paper and cardboard in the recycling bin.", "fix": "Empty containers before recycling them."},
+    "tangler": {"bin": "dropoff", "why": "Hoses, cords and string lights wrap around sorting equipment.", "fix": "E-waste or scrap-metal drop-off; otherwise trash."},
+    "ceramic_broken_glass": {"bin": "landfill", "why": "Ceramics and drinking glass melt at different temperatures than bottle glass; broken glass injures sorters.", "fix": "Wrap it and put it in the trash."},
+    "receipt": {"bin": "landfill", "why": "Thermal receipt paper contains chemical coatings that should not enter recycled paper.", "fix": "Trash it, or decline paper receipts."},
+    "carton": {"bin": "recycle", "why": "Many, but not all, programs accept cartons.", "fix": "Empty it and check your local list."},
+    "aerosol": {"bin": "recycle", "why": "Only fully empty aerosol cans are accepted in many programs.", "fix": "If it still sprays or hisses, take it to hazardous-waste drop-off."},
+    "tissue": {"bin": "compost", "why": "Tissue fibers are too short to recycle.", "fix": "Compost if available, otherwise trash."}
+  }
+}

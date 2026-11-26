@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecondLook — check it before you toss it</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b3d2e">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">◐</span> SecondLook</div>
+  <div class="tag">One wrong item can send a whole truckload of recycling to landfill. Take a second look.</div>
+  <label class="rules">Rules:
+    <select id="ruleset">
+      <option value="us_single_stream">Generic U.S. single-stream</option>
+      <option value="seoul">Seoul, South Korea</option>
+    </select>
+  </label>
+</header>
+<nav>
+  <button class="tab active" data-tab="check">Check an item</button>
+  <button class="tab" data-tab="audit">Bin audit</button>
+  <button class="tab" data-tab="how">How it works</button>
+</nav>
+<div id="status" class="status">Loading the on-device model…</div>
+
+<main>
+<section id="check" class="panel active">
+  <div class="drop" id="drop">
+    <label class="pick">📷 Take or choose a photo<input type="file" id="file" accept="image/*" capture="environment"></label>
+    <p>Photograph the item you are about to throw away.<br><span class="muted">The photo never leaves your device.</span></p>
+  </div>
+  <div id="result" class="result hidden">
+    <img id="preview" alt="your item">
+    <div class="verdict">
+      <div id="binbadge" class="binbadge"></div>
+      <h2 id="headline"></h2>
+      <div id="question" class="question hidden"></div>
+      <ul id="prep"></ul>
+      <p id="why" class="why"></p>
+      <details><summary>What the model saw</summary><div id="bars"></div><p class="muted" id="trapnote"></p></details>
+    </div>
+  </div>
+</section>
+
+<section id="audit" class="panel">
+  <p>A <b>bin audit</b> is how recycling coordinators measure contamination: sample about 20 items from the top of a recycling bin and record what does not belong. SecondLook makes it a five-minute job and keeps the numbers so you can see whether signs and habits are working.</p>
+  <div class="row">
+    <label>Where <input id="where" placeholder="e.g. Dorm B, 3rd floor recycling" size="32"></label>
+    <label class="pick">📷 Add audit photos<input type="file" id="auditfiles" accept="image/*" multiple></label>
+  </div>
+  <div id="auditgrid" class="grid"></div>
+  <div id="auditsum" class="auditsum hidden"></div>
+  <div class="row">
+    <button id="savebtn" disabled>Save audit</button>
+    <button id="signbtn" disabled>Make a bin sign</button>
+    <button id="csvbtn">Export all audits (CSV)</button>
+  </div>
+  <h3>Contamination over time</h3>
+  <div id="history"></div>
+</section>
+
+<section id="how" class="panel">
+  <h3>What happens when you take a photo</h3>
+  <ol>
+    <li>A CLIP ViT-B/32 image encoder (8-bit, about 90 MB, cached after the first visit) runs <b>in your browser</b> and turns the photo into a 512-number embedding. Nothing is uploaded.</li>
+    <li>A small linear classifier trained on the public TrashNet dataset reads the embedding and predicts the material: glass, paper, cardboard, plastic, metal, or trash.</li>
+    <li>The same embedding is compared with text descriptions of the items that most often contaminate recycling ("wishcycling"): greasy pizza boxes, plastic bags, coffee cups, batteries, foam and more. If one matches, SecondLook asks you to confirm instead of guessing.</li>
+    <li>The answer comes from an editable rules file for your area, not from the model. Switch rules above.</li>
+  </ol>
+  <h3>Measured accuracy</h3>
+  <div id="evaltable" class="muted">loading…</div>
+  <p class="muted">Low-confidence results always ask you to choose instead of guessing. Rules are conservative: "when in doubt, leave it out".</p>
+</section>
+</main>
+
+<div id="signview" class="signview hidden"></div>
+<footer>SecondLook · MIT license · runs offline after first load</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

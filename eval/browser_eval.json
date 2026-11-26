@@ -1,0 +1,68 @@
+{
+ "n": 425,
+ "browser_material_accuracy": 0.8965,
+ "asked_share": 0.2024,
+ "auto_answer_share": 0.7976,
+ "auto_answer_accuracy": 0.9381,
+ "trap_false_alarm_clean": 0.102,
+ "classes": [
+  "glass",
+  "paper",
+  "cardboard",
+  "plastic",
+  "metal",
+  "trash"
+ ],
+ "confusion_matrix_rows_true_cols_pred": [
+  [
+   73,
+   0,
+   0,
+   7,
+   2,
+   0
+  ],
+  [
+   0,
+   93,
+   2,
+   2,
+   2,
+   9
+  ],
+  [
+   0,
+   4,
+   64,
+   0,
+   1,
+   1
+  ],
+  [
+   4,
+   0,
+   0,
+   67,
+   2,
+   1
+  ],
+  [
+   2,
+   0,
+   0,
+   2,
+   63,
+   1
+  ],
+  [
+   0,
+   0,
+   0,
+   1,
+   1,
+   21
+  ]
+ ],
+ "ms_per_image": 167,
+ "runtime": "Microsoft Edge headless, transformers.js 3.8.1 WASM, q8 CLIP ViT-B/32"
+}

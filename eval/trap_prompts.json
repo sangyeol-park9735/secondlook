@@ -1,0 +1,21 @@
+{
+  "_material_glass": ["a photo of a glass bottle or jar", "a photo of glass", "a close-up photo of an empty glass bottle"],
+  "_material_paper": ["a photo of paper", "a photo of newspaper or office paper", "a photo of a paper sheet or magazine"],
+  "_material_cardboard": ["a photo of cardboard", "a photo of a cardboard box", "a photo of corrugated cardboard"],
+  "_material_plastic": ["a photo of a plastic bottle or container", "a photo of plastic packaging", "a photo of a plastic object"],
+  "_material_metal": ["a photo of a metal can", "a photo of an aluminum or tin can", "a photo of metal"],
+  "_material_trash": ["a photo of trash that cannot be recycled", "a photo of mixed garbage", "a photo of a dirty wrapper"],
+  "greasy_pizza_box": ["a photo of a greasy pizza box", "a pizza box with grease stains and food residue", "a dirty takeout pizza box"],
+  "plastic_bag": ["a photo of a plastic shopping bag", "a crumpled thin plastic bag", "a plastic film bag"],
+  "coffee_cup": ["a photo of a disposable paper coffee cup", "a takeaway coffee cup with a plastic lid", "a used paper cup"],
+  "foam": ["a photo of styrofoam", "a polystyrene foam food container", "white foam packaging"],
+  "chip_bag": ["a photo of a chip bag", "a shiny metallic snack wrapper", "a crumpled crisp packet"],
+  "battery": ["a photo of a battery", "AA batteries", "a lithium battery"],
+  "food_waste": ["a photo of food scraps", "leftover food", "a container full of food waste"],
+  "tangler": ["a photo of tangled cables or a garden hose", "a string of holiday lights", "tangled wires and cords"],
+  "ceramic_broken_glass": ["a photo of a broken ceramic mug", "broken drinking glass shards", "a ceramic plate"],
+  "receipt": ["a photo of a shopping receipt", "thermal paper receipts", "a crumpled store receipt"],
+  "carton": ["a photo of a milk carton", "a juice box carton", "a paperboard beverage carton"],
+  "aerosol": ["a photo of an aerosol spray can", "a can of spray paint", "a deodorant spray can"],
+  "tissue": ["a photo of used tissues or paper towels", "crumpled paper napkins", "a used paper towel"]
+}

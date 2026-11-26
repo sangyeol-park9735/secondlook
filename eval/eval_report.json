@@ -1,0 +1,92 @@
+{
+ "dataset": "TrashNet (garythung/trashnet, MIT), resized 512x384; official notrash train/val/test file lists, trash class split 96/18/23 with seed 7",
+ "n": {
+  "train": 1773,
+  "val": 329,
+  "test": 425
+ },
+ "lambda": 0.1,
+ "val_acc": 0.9149,
+ "test_acc_linear_probe": 0.9012,
+ "test_acc_zero_shot": 0.6494,
+ "per_class_recall": {
+  "glass": 0.8537,
+  "paper": 0.9167,
+  "cardboard": 0.9,
+  "plastic": 0.9324,
+  "metal": 0.9412,
+  "trash": 0.7826
+ },
+ "confusion_matrix_rows_true_cols_pred": [
+  [
+   70,
+   0,
+   0,
+   10,
+   2,
+   0
+  ],
+  [
+   0,
+   99,
+   2,
+   1,
+   1,
+   5
+  ],
+  [
+   0,
+   4,
+   63,
+   0,
+   2,
+   1
+  ],
+  [
+   2,
+   0,
+   0,
+   69,
+   2,
+   1
+  ],
+  [
+   1,
+   0,
+   0,
+   2,
+   64,
+   1
+  ],
+  [
+   0,
+   1,
+   0,
+   2,
+   2,
+   18
+  ]
+ ],
+ "classes": [
+  "glass",
+  "paper",
+  "cardboard",
+  "plastic",
+  "metal",
+  "trash"
+ ],
+ "trap_threshold": 0.5,
+ "trap_scale": 100.0,
+ "min_material_conf": 0.53,
+ "trap_false_alarm_clean": 0.0995,
+ "trap_fire_rate_on_trash_class": 0.3043,
+ "trap_hits_on_trash_class": {
+  "chip_bag": 2,
+  "coffee_cup": 1,
+  "plastic_bag": 2,
+  "tissue": 2
+ },
+ "auto_answer_share": 0.7929,
+ "auto_answer_accuracy": 0.9436,
+ "note": "auto_answer = photos answered without any question (material confidence >= min_material_conf and no contaminant prompt fired); all others ask the user one question."
+}

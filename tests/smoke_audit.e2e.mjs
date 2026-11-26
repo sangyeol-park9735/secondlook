@@ -1,0 +1,18 @@
+import { createRequire } from 'node:module';
+const require = createRequire('D:/support-autopilot/data/tmp/ws1835/');
+const { chromium } = require('playwright-core');
+const B = 'E:/support-autopilot-data/L1391/arbiter/dl/data/dataset-resized/';
+const browser = await chromium.launch({ channel: 'msedge', headless: true });
+const page = await browser.newPage();
+page.on('pageerror', (e) => console.log('PAGEERROR', e.message));
+await page.goto('http://127.0.0.1:18437/index.html');
+await page.waitForFunction(() => window.SL && document.getElementById('status').classList.contains('ok'), null, { timeout: 300000 });
+await page.click('button[data-tab=audit]');
+await page.fill('#where', '<b>x</b>');
+await page.setInputFiles('#auditfiles', [B + 'cardboard/cardboard18.jpg', B + 'trash/trash109.jpg', B + 'trash/trash11.jpg', B + 'paper/paper70.jpg']);
+await page.waitForFunction(() => document.querySelectorAll('#auditgrid .chip').length >= 4);
+console.log('confirm buttons', await page.locator('button.confirm').count(), '| save disabled', await page.isDisabled('#savebtn'));
+while (await page.locator('button.confirm').count()) await page.locator('button.confirm').first().click();
+console.log('summary:', (await page.textContent('#auditsum')).replace(/\s+/g, ' ').slice(0, 160), '| save disabled', await page.isDisabled('#savebtn'));
+await page.click('#signbtn'); console.log('sign has raw tag:', (await page.innerHTML('#signview')).includes('<b>x</b>'));
+await browser.close();

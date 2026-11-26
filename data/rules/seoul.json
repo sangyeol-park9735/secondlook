@@ -1,0 +1,37 @@
+{
+  "id": "seoul",
+  "name": "Seoul, South Korea (bunri-baechul source separation)",
+  "note": "Korea separates recyclables by material at the source. Based on the national separate-discharge guidelines; check your apartment complex or district notice for collection days.",
+  "bins": {
+    "recycle": {"label": "Recyclables by material", "color": "#1f6feb"},
+    "landfill": {"label": "Volume-rate trash bag (jongnyangje)", "color": "#57606a"},
+    "compost": {"label": "Food-waste bin", "color": "#2da44e"},
+    "dropoff": {"label": "Dedicated collection box", "color": "#cf222e"}
+  },
+  "materials": {
+    "glass": {"bin": "recycle", "sub": "Glass bottles", "prep": ["Remove the cap", "Empty it; no cigarette butts inside", "Broken glass, ceramics and heat-resistant glass go in the trash bag (or special sack)"]},
+    "paper": {"bin": "recycle", "sub": "Paper", "prep": ["Remove tape, staples and plastic windows", "Keep it dry; coated paper and receipts are trash"]},
+    "cardboard": {"bin": "recycle", "sub": "Paper (boxes)", "prep": ["Remove tape and shipping labels", "Flatten and tie or stack"]},
+    "plastic": {"bin": "recycle", "ask": "clear_pet", "sub": "Plastic", "prep": ["Empty and rinse", "Remove parts made of other materials"]},
+    "metal": {"bin": "recycle", "sub": "Cans & scrap metal", "prep": ["Empty and rinse", "Puncture butane and spray cans after use, outdoors"]},
+    "trash": {"bin": "landfill", "prep": ["Use the district's volume-rate bag"]}
+  },
+  "questions": {
+    "clear_pet": {"q": "Is it a clear (uncolored) PET drink bottle?", "yes": "recycle", "yes_sub": "Clear PET bottles (separate bin)", "yes_why": "Remove the label, rinse, crush and close the cap — clear PET is collected separately for bottle-to-bottle recycling.", "no": "recycle", "no_sub": "Plastic", "no_why": "Other plastics go in the general plastic bin; vinyl bags and film go in the vinyl bin."}
+  },
+  "traps": {
+    "greasy_pizza_box": {"bin": "landfill", "why": "Food-soiled paper cannot be recycled.", "fix": "Cut off the clean parts for the paper bin."},
+    "plastic_bag": {"bin": "recycle", "sub": "Vinyl / film", "why": "In Korea clean film and bags are collected in their own vinyl bin.", "fix": "Shake out food and moisture first."},
+    "coffee_cup": {"bin": "landfill", "why": "Coated paper cups are not paper recycling; some buildings have a paper-cup collection box.", "fix": "Use a paper-cup box if your building has one."},
+    "foam": {"bin": "recycle", "sub": "Styrofoam", "why": "Clean white foam is collected separately; food-stained foam is trash.", "fix": "Remove tape and stickers."},
+    "chip_bag": {"bin": "recycle", "sub": "Vinyl / film", "why": "Snack wrappers are collected as vinyl.", "fix": "Empty the crumbs."},
+    "battery": {"bin": "dropoff", "sub": "Used-battery box", "why": "Batteries cause fires in collection trucks.", "fix": "Use the battery box at your apartment or community center."},
+    "food_waste": {"bin": "compost", "why": "Food goes in the food-waste bin, without bones, shells or seeds.", "fix": "Drain the liquid first."},
+    "tangler": {"bin": "dropoff", "sub": "Small e-waste box", "why": "Cords and lights are e-waste.", "fix": "Use the small-appliance collection box or free pickup service."},
+    "ceramic_broken_glass": {"bin": "landfill", "why": "Not recyclable with bottles.", "fix": "Wrap in newspaper; large amounts go in a special non-combustible sack."},
+    "receipt": {"bin": "landfill", "why": "Thermal paper is not paper recycling.", "fix": "Trash bag."},
+    "carton": {"bin": "recycle", "sub": "Paper cartons (separate)", "why": "Milk cartons are a separate stream from paper.", "fix": "Rinse, flatten and dry; drop at the carton box or community center."},
+    "aerosol": {"bin": "recycle", "sub": "Cans & scrap metal", "why": "Empty cans only.", "fix": "Use it up and puncture outdoors before discarding."},
+    "tissue": {"bin": "landfill", "why": "Tissue is not recyclable paper.", "fix": "Trash bag."}
+  }
+}

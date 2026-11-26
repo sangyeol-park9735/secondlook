@@ -1,0 +1,9 @@
+{
+  "name": "SecondLook",
+  "short_name": "SecondLook",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f8f5",
+  "theme_color": "#0b3d2e",
+  "description": "On-device recycling check and bin-audit tool that catches contamination before it reaches the bin."
+}
